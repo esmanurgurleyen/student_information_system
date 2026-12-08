@@ -86,27 +86,68 @@ Switch to the development branch:
 
     git checkout develop
 
+Copy the environment template and set your Docker Hub username:
+
+    cp .env.example .env
+
 Make the scripts executable:
 
-    chmod +x start.sh stop.sh
+    chmod +x scripts/*.sh
 
-Start the development environment:
+Start the environment:
 
-    ./start.sh
+    ./scripts/start.sh
 
-Stop the development environment:
+Check containers, network, and volume:
 
-    ./stop.sh
+    ./scripts/status.sh
 
-*Note: The scripts will be extended as the project infrastructure and application components are implemented.*
+Stop and remove the containers and network:
+
+    ./scripts/stop.sh
+
+Remove containers, network, and persistent database volume:
+
+    ./scripts/reset.sh
+
+Push the application image to Docker Hub:
+
+    ./scripts/push.sh
+
+Docker Hub repository:
+
+    https://hub.docker.com/r/esmanurgurleyen/sis-project-app
+
+## Week 2 Architecture
+
+- `postgres:latest`: official PostgreSQL database container
+- `sis-project-app:v1.0`: custom C++ application image
+- `sis-network`: private bridge network
+- `sis-postgres-data`: named volume for PostgreSQL persistence
+- No Docker Compose file is used
+
+## Documentation
+
+- [Installation guide](INSTALL.md)
+- [User manual](MANUAL.md)
+- [Week 1 progress](docs/WEEK1_PROGRESS.md)
+- [Week 2 progress](docs/WEEK2_PROGRESS.md)
+
+## Bash Scripts
+
+- `scripts/start.sh`: idempotent infrastructure startup
+- `scripts/stop.sh`: stop and remove containers and network
+- `scripts/reset.sh`: remove containers, network, and database volume
+- `scripts/status.sh`: show container, network, and volume state
+- `scripts/push.sh`: push versioned and latest Docker Hub images
 
 ## 📅 Development Status
 
-**Current Phase:** Initial Setup and Project Initialization
+**Current Phase:** Week 2 - Docker and Bash orchestration
 
-The project is currently focused on establishing its repository structure, development environment, version control workflow, and initial automation scripts.
-
-Additional features and implementation details will be documented as development progresses.
+The project now has an official PostgreSQL container, a custom C++ application
+container, a private Docker network, a persistent named volume, and idempotent
+start, stop, reset, status, and Docker Hub push scripts.
 
 ## 📄 License
 
