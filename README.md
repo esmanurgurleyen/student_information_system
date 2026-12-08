@@ -130,6 +130,8 @@ Docker Hub repository:
 
 - [Installation guide](INSTALL.md)
 - [User manual](MANUAL.md)
+- [Week 1 progress](docs/WEEK1_PROGRESS.md)
+- [Week 2 progress](docs/WEEK2_PROGRESS.md)
 
 ## Bash Scripts
 
