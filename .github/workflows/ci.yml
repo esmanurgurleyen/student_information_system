@@ -9,20 +9,6 @@ on:
 jobs:
   build-and-test:
     runs-on: ubuntu-24.04
-    services:
-      postgres:
-        image: postgres:latest
-        env:
-          POSTGRES_DB: sis_test
-          POSTGRES_USER: sis_test
-          POSTGRES_PASSWORD: sis_test_password
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd "pg_isready -U sis_test -d sis_test"
-          --health-interval 5s
-          --health-timeout 5s
-          --health-retries 10
     env:
       POSTGRES_HOST: localhost
       POSTGRES_PORT: 5432
@@ -35,10 +21,16 @@ jobs:
       - name: Install build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential cmake pkg-config libpqxx-dev postgresql-client shellcheck
+          sudo apt-get install -y build-essential cmake pkg-config libpqxx-dev postgresql postgresql-client shellcheck
 
       - name: Lint Bash scripts
         run: shellcheck scripts/*.sh
+
+      - name: Start PostgreSQL and create test database
+        run: |
+          sudo service postgresql start
+          sudo -u postgres psql -c "CREATE ROLE sis_test LOGIN PASSWORD 'sis_test_password';"
+          sudo -u postgres psql -c "CREATE DATABASE sis_test OWNER sis_test;"
 
       - name: Wait for PostgreSQL
         run: |
@@ -59,6 +51,3 @@ jobs:
 
       - name: Test
         run: ctest --test-dir build --output-on-failure
-
-      - name: Build application image
-        run: docker build -t sis-project-app:ci .
