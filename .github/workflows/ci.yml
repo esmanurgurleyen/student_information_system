@@ -1,0 +1,64 @@
+name: C++ CI
+
+on:
+  push:
+    branches: [main, develop, "feature/**"]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:latest
+        env:
+          POSTGRES_DB: sis_test
+          POSTGRES_USER: sis_test
+          POSTGRES_PASSWORD: sis_test_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U sis_test -d sis_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      POSTGRES_HOST: localhost
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: sis_test
+      POSTGRES_USER: sis_test
+      POSTGRES_PASSWORD: sis_test_password
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake pkg-config libpqxx-dev postgresql-client shellcheck
+
+      - name: Lint Bash scripts
+        run: shellcheck scripts/*.sh
+
+      - name: Wait for PostgreSQL
+        run: |
+          for attempt in {1..30}; do
+            if pg_isready -h "$POSTGRES_HOST" -p "$POSTGRES_PORT" -U "$POSTGRES_USER" -d "$POSTGRES_DB"; then
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "PostgreSQL did not become ready" >&2
+          exit 1
+
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DSIS_ENABLE_INTEGRATION_TESTS=ON
+
+      - name: Build
+        run: cmake --build build --parallel
+
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
+
+      - name: Build application image
+        run: docker build -t sis-project-app:ci .

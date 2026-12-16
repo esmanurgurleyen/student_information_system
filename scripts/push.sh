@@ -10,8 +10,8 @@ if [[ ! -f "$ENV_FILE" ]]; then
     ENV_FILE="$PROJECT_ROOT/.env.example"
 fi
 
-# shellcheck disable=SC1090
 set -a
+# shellcheck disable=SC1090
 source "$ENV_FILE"
 set +a
 

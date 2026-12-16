@@ -78,6 +78,22 @@ The database is ready when `pg_isready` reports:
 /var/run/postgresql:5432 - accepting connections
 ```
 
+## Build and Test Without Docker
+
+On Ubuntu, install the C++ dependencies and build the application:
+
+```bash
+sudo apt-get update
+sudo apt-get install -y build-essential cmake pkg-config libpqxx-dev
+cmake -S . -B build
+cmake --build build --parallel
+ctest --test-dir build --output-on-failure
+```
+
+The PostgreSQL integration test is opt-in. Configure with
+`-DSIS_ENABLE_INTEGRATION_TESTS=ON` and provide the database connection through
+the `POSTGRES_*` environment variables.
+
 ## Stop the System
 
 ```bash

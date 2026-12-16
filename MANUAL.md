@@ -2,9 +2,6 @@
 
 ## Container-Based Usage
 
-The application container is part of the Week 2 Docker infrastructure. Week 3
-will add the complete interactive and argument-based CRUD commands.
-
 Start the infrastructure:
 
 ```bash
@@ -15,8 +12,62 @@ Open a shell inside the application container:
 
 ```bash
 docker exec -it sis-app /bin/bash
-./sis
 ```
+
+You can run `./sis --help` from the shell or invoke commands directly with
+`docker exec`.
+
+## Student Commands
+
+Add a student:
+
+```bash
+docker exec sis-app ./sis add \
+  --id 1001 \
+  --name Ali \
+  --surname Yilmaz \
+  --dept CSE \
+  --email ali@school.edu
+```
+
+List students:
+
+```bash
+docker exec sis-app ./sis list
+```
+
+Update one or more fields:
+
+```bash
+docker exec sis-app ./sis update --id 1001 --email ali.yilmaz@school.edu
+docker exec sis-app ./sis update --id 1001 --name Ali --dept ComputerScience
+```
+
+Delete a student:
+
+```bash
+docker exec sis-app ./sis delete --id 1001
+```
+
+IDs must be positive integers. Name, surname, and department are required when
+adding a record and cannot be blank. Email must have a valid address shape.
+Updates require at least one field. Duplicate IDs/emails and missing records
+produce an error message and a non-zero exit status.
+
+## Build and Run Tests
+
+Build and run unit tests on Ubuntu:
+
+```bash
+sudo apt-get install build-essential cmake pkg-config libpqxx-dev
+cmake -S . -B build
+cmake --build build --parallel
+ctest --test-dir build --output-on-failure
+```
+
+To include PostgreSQL integration tests, configure with
+`-DSIS_ENABLE_INTEGRATION_TESTS=ON` and set `POSTGRES_HOST`, `POSTGRES_PORT`,
+`POSTGRES_DB`, `POSTGRES_USER`, and `POSTGRES_PASSWORD`.
 
 Exit the container shell:
 
