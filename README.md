@@ -132,6 +132,7 @@ Docker Hub repository:
 - [User manual](MANUAL.md)
 - [Week 1 progress](docs/WEEK1_PROGRESS.md)
 - [Week 2 progress](docs/WEEK2_PROGRESS.md)
+- [Week 3 progress](docs/WEEK3_PROGRESS.md)
 
 ## Bash Scripts
 
@@ -143,11 +144,37 @@ Docker Hub repository:
 
 ## 📅 Development Status
 
-**Current Phase:** Week 2 - Docker and Bash orchestration
+**Current Phase:** Week 3 - C++ application, testing, and CI
 
-The project now has an official PostgreSQL container, a custom C++ application
-container, a private Docker network, a persistent named volume, and idempotent
-start, stop, reset, status, and Docker Hub push scripts.
+The project has an official PostgreSQL container, a custom C++ application
+container, a private Docker network, a persistent named volume, and Bash
+orchestration. Week 3 work adds the C++ CLI, PostgreSQL CRUD, validation, and tests.
+
+## Student CLI
+
+Run commands inside the application container:
+
+    docker exec sis-app ./sis add --id 1001 --name Ali --surname Yilmaz --dept CSE --email ali@school.edu
+    docker exec sis-app ./sis list
+    docker exec sis-app ./sis update --id 1001 --email ali.yilmaz@school.edu
+    docker exec sis-app ./sis delete --id 1001
+
+The CLI validates input, uses parameterized SQL statements, and commits each
+database operation in a transaction. See [MANUAL.md](MANUAL.md) for all options.
+
+## Build and Tests
+
+Build and run unit tests locally (Ubuntu):
+
+    sudo apt-get install build-essential cmake pkg-config libpqxx-dev
+    cmake -S . -B build
+    cmake --build build --parallel
+    ctest --test-dir build --output-on-failure
+
+PostgreSQL integration tests can be enabled with
+`-DSIS_ENABLE_INTEGRATION_TESTS=ON` and require a reachable database using the
+`POSTGRES_*` environment variables. GitHub Actions runs unit and integration
+tests against a PostgreSQL service.
 
 ## 📄 License
 
