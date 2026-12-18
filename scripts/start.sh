@@ -83,7 +83,7 @@ docker build -t "${APP_IMAGE}:${APP_TAG}" "$PROJECT_ROOT"
 docker tag "${APP_IMAGE}:${APP_TAG}" "${APP_IMAGE}:latest"
 
 echo "[INFO] Starting application container..."
-docker run -dit \
+MSYS_NO_PATHCONV=1 docker run -dit \
     --name "$APP_CONTAINER" \
     --network "$NETWORK_NAME" \
     --restart unless-stopped \
