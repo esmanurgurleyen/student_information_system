@@ -13,7 +13,7 @@
   tests, and ShellCheck
 - README, installation, and user manual updates
 - [Presentation slides](WEEK3_PRESENTATION.pptx), demo runbook, and presenter Q&A
-- PR #26 merged into `main`
+- PR #18 merged into `main`
 
 ## Validation
 
