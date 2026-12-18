@@ -1,6 +1,6 @@
 # Week 3 Progress - C++ Application, Testing, and CI
 
-## Completed Locally
+## Completed
 
 - C++ CLI commands for adding, listing, updating, and deleting students
 - PostgreSQL connection using libpqxx
@@ -9,8 +9,11 @@
 - Console operation and error messages
 - Unit tests for input validation
 - PostgreSQL integration tests for CRUD, missing records, and duplicate email handling
-- GitHub Actions workflow for build, tests, ShellCheck, and Docker image build
+- GitHub Actions workflow for CMake build, unit and PostgreSQL integration
+  tests, and ShellCheck
 - README, installation, and user manual updates
+- [Presentation slides](WEEK3_PRESENTATION.pptx), demo runbook, and presenter Q&A
+- PR #26 merged into `main`
 
 ## Validation
 
@@ -19,12 +22,9 @@
 - PostgreSQL integration tests passed against an isolated temporary database
 - CLI add/list/update/delete commands were verified end to end
 - Invalid ID input returned an error
+- GitHub Actions passed after PostgreSQL was installed directly on the runner
+  to avoid Docker Hub image-pull rate limits
 
 ## Remaining Before Release
 
-- Review and stage the changes
-- Commit and push manually
-- Open and review a Pull Request
-- Confirm the GitHub Actions workflow is green
-- Push the final Docker image after approval
-- Prepare the presentation/demo materials and Blackboard submission
+- Publish and verify the final Docker image and v1.0 release

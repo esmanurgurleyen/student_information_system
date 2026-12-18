@@ -23,8 +23,8 @@ This project is developed as part of a software development workflow, following 
 - **Docker Hub:** Container image management.
 - **Bash:** Automation scripts.
 - **GitHub Projects:** Task tracking and development planning.
-
-*Additional technologies and frameworks will be documented as the project evolves.*
+- **C++17, CMake, and libpqxx:** Student CLI and PostgreSQL access.
+- **PostgreSQL:** Persistent student record storage.
 
 ## 📂 Project Structure
 
@@ -35,31 +35,39 @@ This project is developed as part of a software development workflow, following 
     ├── .gitignore
     ├── scripts/
     │   └── ...
-	│
+    ├── include/
+    │   └── ...
     ├── src/
     │   └── ...
-    │
+    ├── tests/
+    │   └── ...
     ├── docs/
     │   └── ...
-    │
-    └── ...
+    └── .github/
+        └── workflows/
 
 ## 🌿 Branching Strategy
 
-The repository follows a structured Git branching strategy:
+The repository uses a structured Git branching strategy:
 
 - **main:** Contains stable and production-ready code.
 - **develop:** Used for ongoing development and integration of new features.
 
-Feature development and updates will be integrated into the develop branch before being merged into main.
+Feature branches should be based on `develop`, reviewed through pull requests,
+and merged into `develop` before a planned release to `main`.
+
+To use the repository's commit message template, run:
+
+    git config --local commit.template .github/commit-template.txt
 
 ## 🐳 Docker Configuration
 
-Docker will be used to create a consistent development and deployment environment.
-
-Docker Hub will serve as the repository for storing and managing container images.
-
-Further Docker configuration will be added during the development process.
+Docker provides the application and PostgreSQL containers, a private bridge
+network, a persistent named volume, and Bash lifecycle scripts. The Week 2
+image is available on
+[Docker Hub](https://hub.docker.com/r/esmanurgurleyen/sis-project-app).
+Publishing the final Week 3 application image and v1.0 release is tracked in
+[issue #23](https://github.com/esmanurgurleyen/student_information_system/issues/23).
 
 ## ⚙️ Development Environment
 
@@ -76,13 +84,13 @@ The initial setup includes:
 
 Clone the repository:
 
-    git clone <repository-url>
+    git clone https://github.com/esmanurgurleyen/student_information_system.git
 
 Navigate to the project directory:
 
-    cd student-information-system
+    cd student_information_system
 
-Switch to the development branch:
+Switch to the integration branch:
 
     git checkout develop
 
@@ -133,6 +141,8 @@ Docker Hub repository:
 - [Week 1 progress](docs/WEEK1_PROGRESS.md)
 - [Week 2 progress](docs/WEEK2_PROGRESS.md)
 - [Week 3 progress](docs/WEEK3_PROGRESS.md)
+- [Week 3 presentation and demo runbook](docs/WEEK3_PRESENTATION.md)
+- [Week 3 PowerPoint slides](docs/WEEK3_PRESENTATION.pptx)
 
 ## Bash Scripts
 
@@ -144,11 +154,13 @@ Docker Hub repository:
 
 ## 📅 Development Status
 
-**Current Phase:** Week 3 - C++ application, testing, and CI
+**Current Phase:** Week 3 - application, CI, and presentation complete; release remains
 
 The project has an official PostgreSQL container, a custom C++ application
 container, a private Docker network, a persistent named volume, and Bash
-orchestration. Week 3 work adds the C++ CLI, PostgreSQL CRUD, validation, and tests.
+orchestration. The C++ CLI, PostgreSQL CRUD, validation, tests, CI workflow,
+and presentation materials are complete. Publishing the final Week 3 image and
+GitHub v1.0 release remains tracked in issue #23.
 
 ## Student CLI
 
@@ -173,8 +185,9 @@ Build and run unit tests locally (Ubuntu):
 
 PostgreSQL integration tests can be enabled with
 `-DSIS_ENABLE_INTEGRATION_TESTS=ON` and require a reachable database using the
-`POSTGRES_*` environment variables. GitHub Actions runs unit and integration
-tests against a PostgreSQL service.
+`POSTGRES_*` environment variables. GitHub Actions installs PostgreSQL directly
+on the Ubuntu runner, then runs the unit and integration tests without pulling
+a PostgreSQL service image from Docker Hub.
 
 ## 📄 License
 
