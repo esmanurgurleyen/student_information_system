@@ -154,13 +154,15 @@ Docker Hub repository:
 
 ## 📅 Development Status
 
-**Current Phase:** Week 3 - application, CI, and presentation complete; release remains
+**Current Phase:** Complete - application, CI, documentation, presentation, and release
 
 The project has an official PostgreSQL container, a custom C++ application
 container, a private Docker network, a persistent named volume, and Bash
 orchestration. The C++ CLI, PostgreSQL CRUD, validation, tests, CI workflow,
-and presentation materials are complete. Publishing the final Week 3 image and
-GitHub v1.0 release remains tracked in issue #23.
+and presentation materials are complete. The public Docker Hub `v1.0` and
+`latest` images are published, and GitHub release
+[v1.0.1](https://github.com/esmanurgurleyen/student_information_system/releases/tag/v1.0.1)
+includes the Windows Git Bash startup fix.
 
 ## Student CLI
 
