@@ -1,0 +1,10 @@
+# Conventional Commit format: type(scope): imperative summary
+# Example: ci: run PostgreSQL tests without a service image
+#
+# Common types: feat, fix, docs, test, ci, build, refactor, chore
+
+type(scope): summary
+
+Explain why the change is needed and what it changes.
+
+# Add a BREAKING CHANGE footer only when the change is incompatible.
