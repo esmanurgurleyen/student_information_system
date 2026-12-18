@@ -1,6 +1,6 @@
 ## Summary
 
-- 
+- Describe the purpose of this pull request.
 
 ## Related issues
 
@@ -8,7 +8,7 @@
 
 ## Changes
 
-- 
+- List the main changes.
 
 ## Validation
 

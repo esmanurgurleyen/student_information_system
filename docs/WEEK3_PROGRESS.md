@@ -1,6 +1,6 @@
 # Week 3 Progress - C++ Application, Testing, and CI
 
-## Completed Locally
+## Completed
 
 - C++ CLI commands for adding, listing, updating, and deleting students
 - PostgreSQL connection using libpqxx
@@ -12,6 +12,7 @@
 - GitHub Actions workflow for CMake build, unit and PostgreSQL integration
   tests, and ShellCheck
 - README, installation, and user manual updates
+- [Presentation slides](WEEK3_PRESENTATION.pptx), demo runbook, and presenter Q&A
 - PR #18 merged into `main`
 
 ## Validation
@@ -26,6 +27,4 @@
 
 ## Remaining Before Release
 
-- Prepare the presentation, demo, and Q&A
 - Publish and verify the final Docker image and v1.0 release
-- Restore the remote `develop` integration branch
